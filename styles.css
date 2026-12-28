@@ -354,7 +354,7 @@ body{overflow-x:hidden;background:var(--bg)}
 .banner-link:hover{border-color:var(--coral)}
 .pulse{width:10px;height:10px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(255,111,89,.6);animation:pl 2.2s infinite;flex:none}
 @keyframes pl{70%{box-shadow:0 0 0 9px rgba(255,111,89,0)}100%{box-shadow:0 0 0 0 rgba(255,111,89,0)}}
-.tiles{grid-template-columns:repeat(4,1fr);max-width:none}
+.tiles{grid-template-columns:repeat(5,1fr);max-width:none}
 .tile{border:1px solid #eee9de;border-top:8px solid var(--teal);border-radius:var(--r);box-shadow:var(--sh)}
 .tile:hover{border-color:#eee9de;border-top-color:var(--teal);box-shadow:0 2px 4px rgba(14,60,59,.08),0 16px 34px rgba(14,60,59,.12)}
 .tile.t4{border-top-color:var(--coral)}.tile.t4:hover{border-top-color:var(--coral)}
@@ -634,3 +634,6 @@ h3 .by{font-weight:400;color:var(--muted);font-size:.85em}
 .deckframe iframe{display:block;width:100%;aspect-ratio:16/10.4;border:1px solid var(--line);border-radius:16px}
 /* שיתוף חומרים מוסתר בינתיים: הקוד נשאר, ומוחקים את השורה הזאת כדי להחזיר */
 [data-open-share],[data-scroll="mg-how"],#mg-how{display:none!important}
+
+/* שישה פריטים בתפריט: בטלפון צר האימוג׳ים יורדים כדי ששום דבר לא ייחתך */
+@media (max-width:480px){.mainnav .em{display:none}}

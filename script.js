@@ -17,7 +17,7 @@ $$('.yt').forEach(function(b){b.addEventListener('click',function(){var f=docume
 
 // ---------- router ----------
 var legacy={lib:'maagar',library:'maagar',sochnim:'m1',office:'guide/office',dict:'guide/dict',work:'guide/gemini',skills:'guide/skill',agents:'guide/agents',together:'m1/products',top:'home','office-video':'m1/video',omri:'guide/gemini'};
-var views=$$('.view'),titles={home:'בית',m1:'מפגש 1',meetings:'המפגשים',maagar:'מאגר החומרים',guide:'מדריך למידה',ask:'שאלו שאלה'};
+var views=$$('.view'),titles={home:'בית',m1:'מפגש 1',m2:'מפגש 2',meetings:'המפגשים',maagar:'מאגר החומרים',guide:'מדריך למידה',ask:'שאלו שאלה'};
 var HOSTQ=/[?&]host=/.test(location.search);
 function route(){var r=decodeURIComponent(location.hash.replace(/^#\/?/,''))||(HOSTQ?'maagar':'home');if(legacy[r])r=legacy[r];
  var v=views.filter(function(x){return x.dataset.view===r})[0];if(!v){r='home';v=views[0]}
@@ -67,7 +67,7 @@ route();
  function tick(){var now=Date.now(),s=Date.parse(n.dataset.start),e=Date.parse(n.dataset.end),w=document.getElementById('nx-when');
   var ended=now>=e;n.classList.toggle('live',now>=s&&now<e);n.classList.toggle('ended',ended);
   if(now>=s&&now<e)w.textContent='🔴 עכשיו בזום!';
-  else if(ended)w.textContent='התקיים 11.11';
+  else if(ended)w.textContent='התקיים 25.1';
   else{var d=Math.round((Date.parse(ilDay(s))-Date.parse(ilDay(now)))/864e5);w.textContent=d<=0?'היום!':d===1?'מחר':'בעוד '+d+' ימים'}
   document.getElementById('nx-zoom').hidden=ended;document.getElementById('nx-after').hidden=!ended;
   $$('.nx-zstrip').forEach(function(z){z.hidden=now>=Date.parse(z.dataset.end)})}
