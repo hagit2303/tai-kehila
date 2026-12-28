@@ -637,3 +637,5 @@ h3 .by{font-weight:400;color:var(--muted);font-size:.85em}
 
 /* שישה פריטים בתפריט: בטלפון צר האימוג׳ים יורדים כדי ששום דבר לא ייחתך */
 @media (max-width:480px){.mainnav .em{display:none}}
+/* מקום ריק לקישור זום לא מוצג */
+.nx-zoom:empty{display:none!important}
