@@ -16,14 +16,14 @@ $$('[data-req]').forEach(function(b){b.addEventListener('click',function(){var r
 $$('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.innerHTML='';b.appendChild(f)},{once:true})});
 
 // ---------- router ----------
-var legacy={lib:'maagar',library:'maagar',sochnim:'m1',office:'guide/office',dict:'guide/dict',work:'guide/gemini',skills:'guide/skill',agents:'guide/agents',together:'m1/products',top:'home','office-video':'m1/video',omri:'guide/gemini'};
+var legacy={lib:'maagar',library:'maagar',sochnim:'guide/agents',office:'guide/office',dict:'guide/dict',work:'guide/gemini',skills:'guide/skill',agents:'guide/agents',together:'m1/products',top:'home','office-video':'m1/video',omri:'guide/gemini'};
 var views=$$('.view'),titles={home:'בית',m1:'מפגש 1',m2:'מפגש 2',meetings:'המפגשים',maagar:'מאגר החומרים',guide:'מדריך למידה',ask:'שאלו שאלה'};
 var HOSTQ=/[?&]host=/.test(location.search);
 function route(){var r=decodeURIComponent(location.hash.replace(/^#\/?/,''))||(HOSTQ?'maagar':'home');if(legacy[r])r=legacy[r];
  var v=views.filter(function(x){return x.dataset.view===r})[0];if(!v){r='home';v=views[0]}
  views.forEach(function(x){if(x!==v){x.hidden=true;$$('video',x).forEach(function(m){try{m.pause()}catch(e){}})}});v.hidden=false;
  var top=r.split('/')[0],sub=r.split('/')[1]||'';
- var navTop=top==='meetings'?'m1':top;
+ var navTop=top;
  $$('[data-nav]').forEach(function(a){var on=a.dataset.nav===navTop;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $$('[data-sub]',v).forEach(function(a){var on=a.dataset.sub===sub;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}else a.removeAttribute('aria-current')});
  document.body.dataset.view=top;window.scrollTo(0,0);

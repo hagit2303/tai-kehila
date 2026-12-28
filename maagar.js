@@ -34,7 +34,7 @@ var SEED=[
  {"id": "s-bricha-dam", "title": "חדר בריחה: מסע הטיפה (מערכת הדם, י׳)", "url": "https://bricha-dam.sites.tab.bot/kita.html", "cats": ["קלפים ומשחקים"], "subj": "גוף האדם", "by": "חגית ברגמן", "color": "c-coral", "desc": "חדר בריחה לחזרה לקראת המבחן במערכת הדם לכיתה י׳: 7 תחנות, רמזים, טיימר וקוד סיום. כל מורה פותח כיתה בלחיצה ומקבל קישור לתלמידים ולוח חי פרטי.", "idea": "בלילה שלפני המבחן התלמידים מתעוררים בתוך טיפת דם בווריד הנבוב העליון. כדי לצאת מהגוף הם עוברים את כל המסע, וכל מנעול שנפתח נותן ספרה אחת לקוד היציאה.", "how": ["פותחים כיתה בקישור, בלי הרשמה, ומקבלים קישור לתלמידים, קוד QR ולוח חי פרטי", "התלמידים כותבים שם פרטי, ובלוח רואים מי נכנס, באיזו תחנה, כמה טעויות ורמזים ומי סיים ראשון", "7 תחנות במפה שאפשר לפתוח בכל סדר: מסלול הדם, מפת הלב, כלי הדם ועוד", "בכל תחנה רמזים: כל רמז מוסיף 30 שניות וכל טעות 10 שניות", "בסוף קוד סיום, ובדף הלוח בודקים אותו ורואים את כל התשובות", "מדריך קצר «איך עובדים עם זה» נמצא בדף פתיחת הכיתה", "נשמרים רק שם פרטי וההתקדמות, ורק באתר של החדר"], "prompt": "טאב, תבנה לי חדר בריחה לחזרה לקראת המבחן ב[נושא] לכיתה [כיתה]: סיפור פתיחה קצר, [7] תחנות שאפשר לפתוח בכל סדר, בכל תחנה משימה מהחומר שלימדתי ורמזים, טיימר, ובסוף קוד סיום לצילום מסך. שם פרטי בלבד, ולוח חי למורה."},
  {"id": "s-laborantim", "title": "סדנת סגנונות תקשורת ללבורנטים", "url": "https://hagit2303.github.io/sadnat-laborantim/", "cats": ["מעבדה", "מצגות"], "subj": "אחר", "by": "חגית ברגמן", "color": "c-purple", "desc": "אתר סדנה לצוות המעבדה על סגנונות תקשורת: שאלון קצר, תסריט קבוצתי, מצגת ושני כלים במתנה.", "idea": "סדנה לצוות שכולה בקישור אחד, משאלון אישי «מה הסגנון שלי?» ועד תסריט שהקבוצה משחקת על יום הבגרות במעבדה.", "how": ["שאלון קצר «מה הסגנון שלי?», לפי מודל הסגנונות החברתיים של Merrill ו-Reid", "תסריט לקבוצה: יום הבגרות במעבדה", "מצגת: ארבעה מורים ולבורנטית אחת", "מתנות: שאלון מורחב עם הסבר ותרגול, וכלי «חמשת מקורות ההצלחה»"], "prompt": "טאב, תבנה לי אתר לסדנה על [נושא] ל[קהל, למשל צוות המעבדה]: שאלון קצר עם תוצאה אישית, תסריט קבוצתי על [מצב אמיתי מבית הספר], מצגת שמדפדפים בחצים, ו[1 או 2] כלים קטנים במתנה בסוף."}
 ];
-var SOON=[{icon:"📬",title:"בקרוב: עוד חומרים",text:"כל שבוע עוד חומרים.",subj:"",cat:""}];
+var SOON=[];
 
 var $=function(s,r){return (r||document).querySelector(s);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -67,13 +67,13 @@ function chips(){
  var items=all().filter(function(x){return !x.hidden;});
  function cnt(f){return items.filter(f).length;}
  var c='<button type="button" class="mchip" aria-pressed="'+(!fcat)+'" data-cat="">הכול <span class="n">'+items.length+'</span></button>';
- CATS.forEach(function(k){c+='<button type="button" class="mchip" aria-pressed="'+(fcat===k)+'" data-cat="'+esc(k)+'">'+CAT_ICON[k]+' '+esc(k)+' <span class="n">'+cnt(function(x){return x.cats.indexOf(k)>=0;})+'</span></button>';});
+ CATS.forEach(function(k){if(fcat!==k&&!cnt(function(x){return x.cats.indexOf(k)>=0;}))return;c+='<button type="button" class="mchip" aria-pressed="'+(fcat===k)+'" data-cat="'+esc(k)+'">'+CAT_ICON[k]+' '+esc(k)+' <span class="n">'+cnt(function(x){return x.cats.indexOf(k)>=0;})+'</span></button>';});
  $('#mg-fcat').innerHTML=c;
  var s='<button type="button" class="mchip s" aria-pressed="'+(!fsubj)+'" data-subj="">כל הנושאים</button>';
  SUBJ.forEach(function(k){s+='<button type="button" class="mchip s" aria-pressed="'+(fsubj===k)+'" data-subj="'+esc(k)+'">'+esc(k)+' <span class="n">'+cnt(function(x){return x.subj===k;})+'</span></button>';});
  $('#mg-fsubj').innerHTML=s;
  var w='<button type="button" class="mchip s" aria-pressed="'+(!fwho)+'" data-who="">כולם</button>';
- WHO.forEach(function(k){w+='<button type="button" class="mchip s" aria-pressed="'+(fwho===k[0])+'" data-who="'+k[0]+'">'+esc(k[1])+' <span class="n">'+cnt(function(x){return who(x)===k[0];})+'</span></button>';});
+ WHO.forEach(function(k){if(fwho!==k[0]&&!cnt(function(x){return who(x)===k[0];}))return;w+='<button type="button" class="mchip s" aria-pressed="'+(fwho===k[0])+'" data-who="'+k[0]+'">'+esc(k[1])+' <span class="n">'+cnt(function(x){return who(x)===k[0];})+'</span></button>';});
  $('#mg-fwho').innerHTML=w;
 }
 function cardHTML(x,i){
@@ -107,7 +107,7 @@ function render(){
  var n=vis.length; var parts=[];if(fcat)parts.push(fcat);if(fsubj)parts.push(fsubj);if(fwho)parts.push(WHO.filter(function(k){return k[0]===fwho;})[0][1]);if(q)parts.push('«'+q+'»');
  $('#mg-showing').textContent=(parts.length?'מציגים '+n+' חומרים · '+parts.join(' · '):n+' חומרים במאגר');
  var ns=shared.filter(function(x){return !x.hidden;}).length;
- $('#mg-stats').textContent=ns?('📚 '+(SEED.length+ns)+' חומרים · '+ns+' שותפו ע״י מורים'):'📚 '+SEED.length+' חומרים להתחלה';
+ $('#mg-stats').textContent=ns?('📚 '+(SEED.length+ns)+' חומרים · '+ns+' שותפו ע״י מורים'):'';
  if(isHost){$('#mg-hostcount').textContent='('+shared.length+' שותפו, '+shared.filter(function(x){return x.hidden;}).length+' מוסתרים)';}
  for(var k in seen)seen[k]=true;
 }

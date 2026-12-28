@@ -639,3 +639,39 @@ h3 .by{font-weight:400;color:var(--muted);font-size:.85em}
 @media (max-width:480px){.mainnav .em{display:none}}
 /* מקום ריק לקישור זום לא מוצג */
 .nx-zoom:empty{display:none!important}
+
+/* ===== 28.12.26: אתר רגוע יותר. להחזרת המצב הקודם: מוחקים מכאן ועד הסוף ===== */
+.mainnav a.homebtn,.mainnav a.navlib{background:transparent;border-color:transparent;color:#fff;font-weight:600;box-shadow:none}
+.mainnav a.homebtn.on,.mainnav a.navlib.on{background:#fff;border-color:#fff;color:var(--teal-d);font-weight:800;box-shadow:none}
+.fab-home,.fab-ask,.mg .herobtns,#mg-stats:empty{display:none!important}
+.v-home .hero{padding-top:28px;padding-bottom:6px;margin-bottom:0}
+.v-home .nx-logo{flex-direction:row;justify-content:center;align-items:center;gap:22px;flex-wrap:nowrap}
+.v-home .nx-logo img{width:104px;height:104px}
+.v-home .nx-logo img.nx-bin{width:min(250px,52vw)!important;margin:0!important}
+.v-home .nx-line{display:none}
+.v-home .lead{margin-bottom:10px}
+.v-home .taskcard{padding:24px 26px;margin:14px 0 18px}
+.v-home .taskcard b{font-size:28px}
+.v-home .nx-next{border-top:1px solid #eee9de;border-inline-start:6px solid var(--teal);margin:0 0 8px;padding:16px 20px}
+.v-home .nx-next h2{margin:4px 0 6px;font-size:1.25rem}
+.v-home .nx-when{background:var(--tealbg);color:var(--teal-d)}
+.v-home .nx-meta{margin-bottom:0;align-items:center}
+.nx-more{margin-inline-start:auto;color:var(--teal);font-weight:700;text-decoration:none;padding:6px 0}
+.v-home .nx-h2{margin:30px 0 12px}
+.tiles.two{grid-template-columns:1fr 1fr}.tiles.three{grid-template-columns:repeat(3,1fr)}
+.tiles.two,.tiles.three{gap:16px}
+.v-home .tile{border-top-width:5px;padding:20px 20px 22px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;align-items:center}
+.v-home .tile .ti{font-size:30px}.v-home .tile b{font-size:1.3rem}
+.v-home .tile small{grid-column:1/-1}
+.nx-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:1rem}
+.nx-links span{color:var(--muted);font-weight:600}
+.nx-links a{color:var(--teal-d);font-weight:600;text-decoration:none;padding:8px 0}
+.nx-links a:hover,.nx-more:hover{text-decoration:underline}
+.list .row:nth-child(n) .num{background:var(--tealbg);color:var(--teal-d)}
+.mg .mg-note{margin:0;color:var(--muted)}
+.tool .u{display:none}
+@media (max-width:900px){.mainnav .lg{display:none}.mainnav .sm{display:inline}.mainnav a{padding:8px 10px}}
+@media (max-width:760px){.topbar .bt{display:none}}
+@media (max-width:700px){.tiles.two,.tiles.three{grid-template-columns:1fr;gap:12px}.v-home .tile{padding:16px 18px}.v-home .nx-logo img{width:78px;height:78px}.v-home .nx-logo{gap:14px}.v-home .taskcard{padding:20px}.v-home .taskcard .tgo{flex:1 1 100%;text-align:center}}
+@media (max-width:480px){.mainnav a,.mainnav a.navlib{padding:7px 5px}}
+@media (max-width:340px){.mainnav a,.mainnav a.navlib{padding:6px 3px;font-size:12px}.mainnav a.homebtn{font-size:12px}}
