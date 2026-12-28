@@ -107,7 +107,7 @@ function render(){
  var n=vis.length; var parts=[];if(fcat)parts.push(fcat);if(fsubj)parts.push(fsubj);if(fwho)parts.push(WHO.filter(function(k){return k[0]===fwho;})[0][1]);if(q)parts.push('«'+q+'»');
  $('#mg-showing').textContent=(parts.length?'מציגים '+n+' חומרים · '+parts.join(' · '):n+' חומרים במאגר');
  var ns=shared.filter(function(x){return !x.hidden;}).length;
- $('#mg-stats').textContent=ns?('📚 '+(SEED.length+ns)+' חומרים · '+ns+' שותפו ע״י מורים'):'📚 '+SEED.length+' חומרים להתחלה · מחכים לחומרים שלכם';
+ $('#mg-stats').textContent=ns?('📚 '+(SEED.length+ns)+' חומרים · '+ns+' שותפו ע״י מורים'):'📚 '+SEED.length+' חומרים להתחלה';
  if(isHost){$('#mg-hostcount').textContent='('+shared.length+' שותפו, '+shared.filter(function(x){return x.hidden;}).length+' מוסתרים)';}
  for(var k in seen)seen[k]=true;
 }

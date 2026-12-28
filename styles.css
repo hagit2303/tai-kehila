@@ -624,3 +624,13 @@ h3 .by{font-weight:400;color:var(--muted);font-size:.85em}
 .toolsw button[data-tool=gm][aria-pressed=true]{background:#2E9E6B;border-color:#2E9E6B;color:#fff}
 .toolsw button[data-tool=cc][aria-pressed=true]{background:#7B5CC4;border-color:#7B5CC4;color:#fff}
 .flip.c-gm .face.front{border-top:4px solid #2E9E6B}
+/* המשימה למפגש */
+.taskcard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0;padding:18px 20px;border-radius:18px;background:#FFF4D6;border:2px solid #0F7C7C;color:#12343B;text-decoration:none;box-shadow:0 4px 14px #0F7C7C22}
+.taskcard .ti{font-size:36px}.taskcard .tx{flex:1 1 190px}.taskcard b{display:block;font-size:24px;line-height:1.25}.taskcard small{display:block;font-size:16px;margin-top:2px}
+.taskcard .due{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:#fff;border:1px solid #0F7C7C55;font-weight:700}
+.taskcard .tgo{background:#0F7C7C;color:#fff;border-radius:12px;padding:11px 18px;font-weight:800;white-space:nowrap}
+.taskcard:hover .tgo,.taskcard:focus-visible .tgo{background:#0B6060}
+/* המצגת בתוך האתר */
+.deckframe iframe{display:block;width:100%;aspect-ratio:16/10.4;border:1px solid var(--line);border-radius:16px}
+/* שיתוף חומרים מוסתר בינתיים: הקוד נשאר, ומוחקים את השורה הזאת כדי להחזיר */
+[data-open-share],[data-scroll="mg-how"],#mg-how{display:none!important}
